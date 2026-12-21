@@ -6,3 +6,4 @@ export const dashboardRoutes = Router();
 
 dashboardRoutes.use(authenticate);
 dashboardRoutes.get("/", requirePermission("dashboard.view"), ctrl.overview);
+dashboardRoutes.get("/sales", requirePermission("dashboard.view"), ctrl.salesOverview);

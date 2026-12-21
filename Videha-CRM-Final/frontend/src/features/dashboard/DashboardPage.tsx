@@ -594,7 +594,7 @@ const OperationsPage: React.FC<DashboardProps> = ({ onNavigate }) => {
                         {o.company} ({o.country})
                       </span>
                       <span className="font-semibold text-stone-900">
-                        ${Number(o.orderValue).toLocaleString()}
+                        ₹{Number(o.orderValue).toLocaleString('en-IN')}
                       </span>
                     </div>
                   </div>
@@ -676,8 +676,8 @@ import {
   CalendarDays,
   AlertCircle,
 } from 'lucide-react';
-const money = (x) => '$' + Number(x || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
-const short = (x) => (x >= 1000 ? '$' + Number((x / 1000).toFixed(1)) + 'k' : money(x));
+const money = (x) => '₹' + Number(x || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const short = (x) => (x >= 1000 ? '₹' + Number((x / 1000).toFixed(1)) + 'k' : money(x));
 const total = (a, k) => a.reduce((sum, x) => sum + (Number(x[k]) || 0), 0);
 const countTxt = (x, s) => x + ' ' + s + (x === 1 ? '' : 's');
 const monthId = (d) => d.getFullYear() * 12 + d.getMonth();
@@ -790,9 +790,9 @@ function SalesView({
   const today = new Date(),
     nowId = monthId(today);
   const orders = db.orders.filter(
-    (o) => o.currency === 'USD' && !['Cancelled', 'Draft'].includes(o.orderStatus),
+    (o) => (!o.currency || o.currency === 'INR') && !['Cancelled', 'Draft'].includes(o.orderStatus),
   );
-  const bills = db.bills.filter((b) => b.currency === 'USD' && !['void', 'draft'].includes(b.status));
+  const bills = db.bills.filter((b) => (!b.currency || b.currency === 'INR') && !['void', 'draft'].includes(b.status));
   const leads = db.leads.filter(
     (l) => !l.customerId && !['Lost', 'Converted', 'Not Interested', 'Closed'].includes(l.leadStatus),
   );
@@ -897,7 +897,7 @@ function SalesView({
   ];
   const converted = db.leads.filter((l) => l.customerId || l.leadStatus === 'Converted');
   const quoted = db.quotations.filter(
-    (q) => ['Draft', 'Sent'].includes(q.status) && q.currency === 'USD',
+    (q) => ['Draft', 'Sent'].includes(q.status) && (!q.currency || q.currency === 'INR'),
   );
   const won = db.quotations.filter((q) => q.status === 'Accepted');
   const reps = rank('assignedMemberName');
@@ -908,7 +908,7 @@ function SalesView({
           <h1>{mode === 'Sales' ? 'Sales overview' : 'Operations'}</h1>
           <p>
             {today.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-            {mode === 'Sales' ? ' · USD only' : ''}
+            {mode === 'Sales' ? ' · INR only' : ''}
           </p>
         </div>
         <div className="f-toggle">

@@ -1,6 +1,7 @@
 import { Lead } from "../../models/Lead";
 import { Task } from "../../models/Task";
 import { Order } from "../../models/Order";
+import { Bill } from "../../models/Bill";
 import { FollowUp } from "../../models/FollowUp";
 import { Quotation } from "../../models/Quotation";
 import { User } from "../../models/User";
@@ -9,6 +10,7 @@ import {
   serializeLead,
   serializeTask,
   serializeOrder,
+  serializeBill,
   serializeAudit,
   serializeFollowUp,
   serializeQuotation,
@@ -272,5 +274,55 @@ export async function getOverview(actor: AuthUser) {
     recentActivities: recentAudit.map((a) =>
       serializeAudit(a as unknown as Record<string, unknown>),
     ),
+  };
+}
+
+export async function getSalesOverview(actor: AuthUser) {
+  const leadFilter = await mergeVisibility({ archived: { $ne: true } }, actor, "assignedToId", "createdById");
+  const followUpFilter = await mergeVisibility({}, actor, "assignedToId", "createdById");
+  const quotationFilter = await mergeVisibility({}, actor, "assignedToId", "createdById");
+  const orderFilter = await mergeVisibility({}, actor, "assignedToId", "createdById");
+
+  const [orders, bills, tasks, followUps, leads, quotations] = await Promise.all([
+    Order.find(orderFilter)
+      .populate({ path: "assignedToId", select: "name" })
+      .sort({ createdAt: -1 })
+      .lean(),
+    Bill.find().sort({ createdAt: -1 }).lean(),
+    Task.find()
+      .populate([
+        { path: "assignedToId", select: "name" },
+        { path: "createdById", select: "name" },
+        { path: "relatedLeadId", select: "name company" },
+      ])
+      .sort({ dueDate: 1 })
+      .lean(),
+    FollowUp.find(followUpFilter)
+      .populate([
+        { path: "leadId", select: "leadCode company name" },
+        { path: "assignedToId", select: "name" },
+      ])
+      .sort({ dueAt: 1 })
+      .lean(),
+    Lead.find(leadFilter)
+      .populate({ path: "assignedToId", select: "name" })
+      .sort({ createdAt: -1 })
+      .lean(),
+    Quotation.find(quotationFilter)
+      .populate([
+        { path: "assignedToId", select: "name" },
+        { path: "leadId", select: "leadCode company" },
+      ])
+      .sort({ createdAt: -1 })
+      .lean(),
+  ]);
+
+  return {
+    orders: orders.map((o) => serializeOrder(o as unknown as Record<string, unknown>)),
+    bills: bills.map((b) => serializeBill(b as unknown as Record<string, unknown>)),
+    tasks: tasks.map((t) => serializeTask(t as unknown as Record<string, unknown>)),
+    followUps: followUps.map((f) => serializeFollowUp(f as unknown as Record<string, unknown>)),
+    leads: leads.map((l) => serializeLead(l as unknown as Record<string, unknown>)),
+    quotations: quotations.map((q) => serializeQuotation(q as unknown as Record<string, unknown>)),
   };
 }

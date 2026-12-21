@@ -6,3 +6,8 @@ export const overview = asyncHandler(async (req: Request, res: Response) => {
   const data = await service.getOverview(req.user!);
   res.json({ success: true, data });
 });
+
+export const salesOverview = asyncHandler(async (req: Request, res: Response) => {
+  const data = await service.getSalesOverview(req.user!);
+  res.json({ success: true, data });
+});

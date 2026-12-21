@@ -29,6 +29,17 @@ async function collect<T extends { id: string }>(
   throw new Error('Too many pages for a client-side summary');
 }
 export async function loadSales(cancelled: () => boolean): Promise<SalesData> {
+  try {
+    const res = await api.dashboard.getSalesOverview();
+    if (cancelled()) throw new Error('View closed');
+    if (res.success && res.data) {
+      return res.data;
+    }
+  } catch (err: any) {
+    if (err?.message === 'View closed') throw err;
+    // Fall back to paginated collection if /api/dashboard/sales is unavailable
+  }
+
   const [orders, bills, tasks, followUps, leads, quotations] = await Promise.all([
     collect<Order>((p) => api.orders.getOrders(p), cancelled),
     collect<Bill>((p) => api.bills.getBills({ ...p, sync: false }), cancelled),

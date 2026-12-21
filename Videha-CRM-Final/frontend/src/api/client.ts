@@ -301,7 +301,19 @@ export const api = {
           };
           recentActivities: AuditLog[];
         };
-      }>('/api/dashboard')
+      }>('/api/dashboard'),
+    getSalesOverview: () =>
+      request<{
+        success: boolean;
+        data: {
+          orders: Order[];
+          bills: Bill[];
+          tasks: Task[];
+          followUps: FollowUp[];
+          leads: Lead[];
+          quotations: Quotation[];
+        };
+      }>('/api/dashboard/sales')
   },
 
   // Leads
