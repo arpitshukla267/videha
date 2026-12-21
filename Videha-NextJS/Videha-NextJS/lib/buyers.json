@@ -1,0 +1,50 @@
+[
+  [
+    "Ship",
+    "Importers",
+    "Plan a shipment",
+    "Compare grades and bag sizes, then request the documentation, lead time and freight terms for your port.",
+    7,
+    "Bulk makhana"
+  ],
+  [
+    "Boxes",
+    "Distributors",
+    "Supply a distribution network",
+    "Choose a mix of products for your customers and tell us your preferred master carton and replenishment volumes.",
+    1,
+    "Premium makhana"
+  ],
+  [
+    "Store",
+    "Retailers",
+    "Stock a snack aisle",
+    "Mix roasted and seasoned Lotus Pop pouches, with pack formats suited to your shelf space.",
+    4,
+    "Retail flavours"
+  ],
+  [
+    "Tags",
+    "Private label brands",
+    "Launch your own pack",
+    "Select a plain, roasted or flavoured base. Share your pack weight, artwork requirements and target market.",
+    8,
+    "Private label"
+  ],
+  [
+    "Factory",
+    "Food manufacturers",
+    "Source ingredients",
+    "Specify your grind for makhana powder or the mesh and viscosity you need for food-grade guar gum.",
+    10,
+    "Food ingredients"
+  ],
+  [
+    "Gift",
+    "Corporate buyers",
+    "Plan a gift selection",
+    "Build a four or six pouch assortment for an event, then share the box count and date you need it.",
+    -1,
+    "Gift assortments"
+  ]
+]

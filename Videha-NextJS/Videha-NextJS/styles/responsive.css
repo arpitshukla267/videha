@@ -1,0 +1,349 @@
+html {
+  --mint: #eff5e8;
+  --body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+  font-family: var(--body);
+}
+h1,
+h2,
+.collections h3 {
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+h3 {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.cardtext h3 {
+  font-size: clamp(19px, 1.55vw, 26px);
+}
+.btn,
+.ticker span,
+.tag {
+  font-weight: 650;
+}
+.btn {
+  letter-spacing: 0.028em;
+}
+.herocopy h1 {
+  font-weight: 800;
+  line-height: 0.954;
+  letter-spacing: -0.012em;
+  text-wrap: initial;
+}
+.herocopy h1 em:before {
+  inset: 17% -0.065em 7%;
+}
+.s0 .herocopy h1 {
+  font-size: min(6.98vw, 128px);
+}
+.s1 .herocopy h1 {
+  font-size: min(6.9vw, 122px);
+}
+.s2 .herocopy h1 {
+  font-size: min(6vw, 112px);
+}
+.more,
+nav > a {
+  font-weight: 600;
+}
+.storypage {
+  background: #fffefa;
+}
+.storypage :is(h1, h2),
+.worldtext :is(h1, h2),
+.buyerarea :is(h1, h2),
+.exportGuide h2 {
+  font-family: var(--body);
+  text-transform: none;
+  letter-spacing: -0.05em;
+  font-weight: 570;
+  line-height: 1.08;
+  text-wrap: initial;
+}
+.storypage .tag,
+.buyerarea .tag,
+.worldtext .tag {
+  letter-spacing: 0.16em;
+  font-size: clamp(11px, 0.85vw, 15px);
+  font-weight: 650;
+}
+.storycover {
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  min-height: min(53vw, 1010px);
+  padding: 5vw 4.65vw;
+  overflow: hidden;
+  background: #eee;
+}
+.storycover > img,
+.storycover:before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  height: 100%;
+}
+.storycover:before {
+  content: "";
+  background: linear-gradient(
+    90deg,
+    rgba(249, 248, 241, 0.91),
+    rgba(249, 248, 241, 0.72) 29%,
+    rgba(249, 248, 241, 0.45) 43%,
+    transparent 59%
+  );
+  z-index: -1;
+}
+.storycover .tag {
+  letter-spacing: 0.25em;
+  margin: 0 0 1.7vw;
+  color: #1b2f1c;
+}
+.storycover .tag:before {
+  background: currentColor;
+  height: 1px;
+}
+.storycover h1 {
+  color: #112b1c;
+  font-size: min(5.12vw, 98px);
+  line-height: 1.025;
+  font-weight: 660;
+  letter-spacing: -0.048em;
+}
+.storycover p {
+  font-size: clamp(15px, 1.24vw, 24px);
+  max-width: min(39vw, 660px);
+  line-height: 1.62;
+  color: #2d4234;
+  margin: 2.2vw 0 0;
+}
+.chapterlinks {
+  border-bottom: 1px solid var(--line);
+}
+.chapterlinks .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: 24px;
+}
+.chapterlinks button {
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(15px, 1.2vw, 20px);
+  padding: 5px 2.6vw;
+}
+.chapterlinks button + button {
+  border-left: 1px solid var(--line);
+}
+.chapterlinks button:first-child {
+  padding-left: 0;
+}
+.chapterlinks button:last-child {
+  padding-right: 0;
+}
+.chapterlinks svg {
+  transform: rotate(90deg);
+  width: 19px;
+  transition: transform 0.2s;
+}
+.chapterlinks button:hover svg {
+  transform: translateY(3px) rotate(90deg);
+}
+.chapterlinks button:hover {
+  color: #568424;
+}
+.narrative {
+  padding-block: clamp(48px, 7.8vw, 144px);
+  display: grid;
+  gap: clamp(48px, 7.8vw, 144px);
+}
+.narrative section {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 7vw;
+  align-items: center;
+}
+.narrative section:nth-child(even) {
+  grid-template-columns: 1fr 1.15fr;
+}
+.narrative section:nth-child(even) figure {
+  order: 2;
+}
+.narrative figure {
+  margin: 0;
+  position: relative;
+}
+.narrative figure img {
+  aspect-ratio: 1.25;
+  border-radius: 10px;
+}
+.narrative figcaption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #062f19dd;
+  padding: 7px 13px;
+  border-radius: 5px;
+}
+.narrative figcaption svg {
+  width: 17px;
+}
+.narrative p {
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.62;
+  margin: 1em 0;
+}
+.narrative .under {
+  margin-top: 26px;
+}
+.storypage .register {
+  border-top: 1px solid var(--line);
+  padding-block: 4vw;
+}
+.globecontrols .icon:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+.buyerarea h1 {
+  font-size: clamp(36px, 4vw, 68px);
+}
+@media (min-width: 1051px) and (max-width: 1270px) {
+  .nav nav {
+    gap: 1.02vw;
+  }
+  .nav nav > a,
+  .more {
+    font-size: 1.02vw;
+  }
+  .nav .brand {
+    width: 110px;
+  }
+}
+@media (min-width: 681px) and (max-width: 900px) {
+  .s0 .herocopy h1,
+  .s1 .herocopy h1 {
+    font-size: 6.45vw;
+  }
+  .herocopy .tag {
+    margin-bottom: 1vw;
+  }
+  .perks {
+    font-size: 1.46vw;
+  }
+  .storycover {
+    min-height: 56vw;
+  }
+  .storycover p {
+    font-size: 14px;
+    max-width: 44vw;
+  }
+  .storycover h1 {
+    font-size: 5.3vw;
+  }
+  .narrative section {
+    gap: 4vw;
+  }
+  .narrative figure img {
+    aspect-ratio: 0.8;
+  }
+}
+@media (max-width: 680px) {
+  .s0 .herocopy h1,
+  .s1 .herocopy h1 {
+    font-size: clamp(41px, 13.4vw, 73px);
+  }
+  .s2 .herocopy h1 {
+    font-size: 11.5vw;
+  }
+  .s0 .herocopy h1 em:before {
+    inset: 17% -0.065em 6%;
+  }
+  .cardtext h3 {
+    font-size: 18px;
+  }
+  .storycover {
+    display: block;
+    min-height: 0;
+    padding: 40px 5vw 75vw;
+    background: #f8f7ef;
+  }
+  .storycover > img {
+    top: auto;
+    object-position: 92% center;
+    height: 89vw;
+  }
+  .storycover:before {
+    background: linear-gradient(#f8f7ef, transparent 37%);
+    top: auto;
+    height: 90vw;
+  }
+  .storycover h1 {
+    font-size: 10.15vw;
+    line-height: 1.04;
+  }
+  .storycover .tag {
+    margin-bottom: 17px;
+    font-size: 10px;
+  }
+  .storycover p {
+    max-width: 100%;
+    margin-top: 16px;
+  }
+  .chapterlinks .wrap {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 0;
+    padding-block: 13px;
+  }
+  .chapterlinks button {
+    font-size: 13px;
+    gap: 4px;
+    padding: 8px 3vw;
+  }
+  .chapterlinks button:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .chapterlinks button:nth-child(even) {
+    padding-right: 0;
+  }
+  .chapterlinks svg {
+    width: 15px;
+  }
+  .narrative section,
+  .narrative section:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .narrative section:nth-child(even) figure {
+    order: 0;
+  }
+  .narrative figure img {
+    aspect-ratio: 1.42;
+  }
+  .narrative figcaption {
+    font-size: 12px;
+    padding: 5px 10px;
+    left: 12px;
+    bottom: 12px;
+  }
+  .narrative .tag {
+    margin-bottom: 12px;
+  }
+  .narrative p {
+    font-size: 15px;
+  }
+  .narrative .under {
+    margin-top: 16px;
+  }
+  .storypage .register {
+    padding-block: 38px;
+  }
+}
