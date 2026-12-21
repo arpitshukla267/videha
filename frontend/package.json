@@ -1,51 +1,34 @@
 {
-  "name": "my-project",
-  "version": "0.1.0",
+  "name": "videha-overseas",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.15.0"
+  },
   "scripts": {
-    "dev": "next dev --port 3005",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint ."
+    "dev": "next dev --webpack -p 3010",
+    "build": "next build --webpack",
+    "start": "next start -p 3010",
+    "typecheck": "tsc --noEmit",
+    "admin:setup": "node scripts/setup-admin.mjs",
+    "test": "node --experimental-strip-types --test scripts/*.test.mjs",
+    "check:pages": "node --experimental-strip-types scripts/check-pages.mjs",
+    "test:inbox": "node scripts/check-inbox.mjs"
   },
   "dependencies": {
-    "@base-ui/react": "^1.5.0",
-    "@next/third-parties": "^16.3.2",
-    "@vercel/analytics": "1.6.1",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "d3-geo": "^3.1.1",
-    "framer-motion": "^13.1.0",
-    "gsap": "^3.15.0",
-    "lucide-react": "^1.33.0",
-    "motion": "^13.1.0",
-    "next": "16.3.0",
-    "prop-types": "^15.8.1",
-    "react": "^19",
-    "react-dom": "^19",
-    "react-icons": "^5.7.0",
-    "react-simple-maps": "^3.0.0",
-    "resend": "^6.22.0",
-    "shadcn": "^4.8.0",
-    "tailwind-merge": "^3.3.1",
-    "topojson-client": "^3.1.0",
-    "tw-animate-css": "^1.4.0"
+    "lucide-react": "1.31.0",
+    "next": "16.5.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.6"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/d3-geo": "^3.1.1",
-    "@types/geojson": "^7946.0.16",
-    "@types/node": "^24",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@types/topojson-client": "^3.1.5",
-    "postcss": "^8.5",
-    "tailwindcss": "^4.3.3",
-    "typescript": "5.7.3"
-  },
-  "pnpm": {
-    "overrides": {
-      "hono": "4.12.25"
-    }
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.28",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3"
   }
 }

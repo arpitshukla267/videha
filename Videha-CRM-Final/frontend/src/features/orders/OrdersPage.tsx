@@ -351,9 +351,15 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({
 
   return (
     <div className="p-6 sm:p-8 space-y-6" style={{ backgroundColor: PAPER }}>
+      <style>{`
+        #orders-header { display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; width: 100% !important; max-width: none !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 0 24px !important; text-align: left !important; }
+        #orders-toolbar, #orders-filters { width: 100% !important; max-width: none !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+        #orders-toolbar { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: flex-end !important; justify-content: space-between !important; }
+        #orders-filters { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
+      `}</style>
       {/* Header */}
-      <div className="flex flex-col gap-5 pb-6 border-b" style={{ borderColor: LINE }}>
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div id="orders-header" className="flex flex-col gap-5 pb-6 border-b" style={{ borderColor: LINE }}>
+        <div id="orders-toolbar" className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight" style={{ color: INK }}>
               Consignments
@@ -438,7 +444,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({
         </div>
 
         {/* Filter Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div id="orders-filters" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style={{ color: INK_FAINT }} />
             <input
